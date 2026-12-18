@@ -564,11 +564,20 @@ body.idle,body.idle *{cursor:none!important}
   </div>
 </section>
 
+<!-- 20 MEME -->
+<section class="slide cover meme" data-fx="zoom">
+  <div class="wrap" style="align-items:center;text-align:center;gap:2cqh">
+    <div class="kick r" style="justify-content:center">One last thing</div>
+    <video class="r" style="--i:1;width:min(78cqw,120cqh);border-radius:1.2cqw;border:2px solid var(--gold);box-shadow:0 2cqh 6cqh rgba(0,0,0,.6)" src="video/meme.mp4" playsinline loop preload="auto"></video>
+    <div class="meta r" style="--i:2;justify-content:center;opacity:.7;font-size:1.4cqh">Meme via X @AleviTarihii · animated with Google Gemini</div>
+  </div>
+</section>
+
 <div id="prog"></div><div id="num"></div><div id="hint">→ next · ← back · F full screen · Esc exit</div>
 </div>
 <script>
 const S=[...document.querySelectorAll('.slide')];
-const FX=['zoom','zoom','tiles','cube','flip','cube','zoom','cube','flip','cube','zoom','glitch','cube','flip','zoom','cube','tiles','flip','zoom','cube','tiles'];
+const FX=['zoom','zoom','tiles','cube','flip','cube','zoom','cube','flip','cube','zoom','glitch','cube','flip','zoom','cube','tiles','flip','zoom','cube','tiles','zoom'];
 let n=-1,last=0,busy=false;
 for(let r=0;r<6;r++)for(let c=0;c<10;c++){const t=document.createElement('i');t.style.setProperty('--d',r+c);tiles.appendChild(t)}
 document.querySelectorAll('.big').forEach(b=>{b.innerHTML=[...b.textContent].map((ch,i)=>`<span class="ch" style="--c:${i}">${ch}</span>`).join('')});
@@ -580,7 +589,8 @@ function swap(k,fx){
   const s=S[k];clr(s);void s.offsetWidth;s.classList.add('on','fx-'+fx);
   n=k;prog.style.width=(n+1)/S.length*100+'%';num.textContent=String(n+1).padStart(2,'0')+' / '+S.length;
   prog.style.background=s.classList.contains('con')?'var(--con)':'var(--gold)';
-  history.replaceState(null,'','#'+(n+1));}
+  history.replaceState(null,'','#'+(n+1));
+  document.querySelectorAll('video').forEach(v=>{if(s.contains(v)){v.currentTime=0;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})})}else v.pause()});}
 function go(k,dir=1){k=Math.max(0,Math.min(S.length-1,k));if(k===n)return;
   const now=Date.now();if(busy||now-last<500)return;last=now;
   let fx=n<0?'zoom':dir>0?FX[k]:'back';
