@@ -363,6 +363,25 @@ body.idle,body.idle *{cursor:none!important}
   </div>
 </section>
 
+<!-- 9b PRO RECEPTIONS -->
+<section class="slide" data-fx="wipe">
+  <div class="spk">Fatih</div>
+  <div class="wrap">
+    <figure class="ph" style="transform:rotate(1deg)"><div class="frame"><img src="img/inonu-lausanne.jpg" alt=""></div><figcaption>İsmet İnönü at the Lausanne Conference, 1922–1923</figcaption></figure>
+    <div class="txt">
+      <div class="kick r">Pro · Contemporary receptions</div>
+      <h2 class="r" style="--i:1">How its time <em>received</em> the Pact</h2>
+      <ul class="small">
+        <li class="r" style="--i:2">The Ottoman Chamber of Deputies adopted the Pact unanimously on 28 January 1920.</li>
+        <li class="r" style="--i:3">On 24 April 1920 Atatürk presented its borders to the new Grand National Assembly as the "national frontier".</li>
+        <li class="r" style="--i:4"><b>The New York Times, 24 Sept 1922:</b> the Allies promised East Thrace to the Turks.</li>
+        <li class="r" style="--i:5"><b>The New York Times, 30 July 1923:</b> critics called Lausanne "a complete capitulation to the Turks, restoring their full sovereignty."</li>
+      </ul>
+      <div class="q r" style="--i:6"><b>Our view</b>Even the Pact's critics admitted the result: its central demand, full sovereignty, had been won.</div>
+    </div>
+  </div>
+</section>
+
 <!-- 10 CON DIVIDER -->
 <section class="slide div con" data-fx="wipeback">
   <div class="bg"><img src="img/smyrna.jpg" alt=""></div>
@@ -549,7 +568,7 @@ body.idle,body.idle *{cursor:none!important}
 </div>
 <script>
 const S=[...document.querySelectorAll('.slide')];
-const FX=['zoom','zoom','tiles','cube','flip','cube','zoom','cube','flip','cube','glitch','cube','flip','zoom','cube','tiles','flip','zoom','cube','tiles'];
+const FX=['zoom','zoom','tiles','cube','flip','cube','zoom','cube','flip','cube','zoom','glitch','cube','flip','zoom','cube','tiles','flip','zoom','cube','tiles'];
 let n=-1,last=0,busy=false;
 for(let r=0;r<6;r++)for(let c=0;c<10;c++){const t=document.createElement('i');t.style.setProperty('--d',r+c);tiles.appendChild(t)}
 document.querySelectorAll('.big').forEach(b=>{b.innerHTML=[...b.textContent].map((ch,i)=>`<span class="ch" style="--c:${i}">${ch}</span>`).join('')});
