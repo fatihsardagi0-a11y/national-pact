@@ -170,6 +170,17 @@ li:before{box-shadow:0 0 10px var(--acc)}
 html,body{background:#000!important}
 #stage{position:absolute;left:50%;top:50%;width:100vw;height:100vh;transform:translate(-50%,-50%);container-type:size;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#1c0a08,#030304 70%)}
 body.idle,body.idle *{cursor:none!important}
+.comic{position:relative;width:min(80cqw,118cqh);aspect-ratio:8/5;border:2px solid var(--gold);border-radius:1.2cqw;overflow:hidden;background:#f2e3b0;box-shadow:0 2cqh 6cqh rgba(0,0,0,.6)}
+.comic .p{position:absolute;inset:0;opacity:0}
+.comic img{width:100%;height:100%;object-fit:cover;display:block}
+.slide.on .comic .p{animation:cp 12s linear infinite}
+.slide.on .comic .p2{animation-delay:3s}.slide.on .comic .p3{animation-delay:6s}.slide.on .comic .p4{animation-delay:9s}
+@keyframes cp{0%{opacity:0;transform:scale(1.06)}3%{opacity:1}24%{opacity:1;transform:scale(1)}27%,100%{opacity:0;transform:scale(1)}}
+.slide.on .comic .p2 img,.slide.on .comic .p3 img{animation:tug .45s ease-in-out infinite;transform-origin:85% 85%}
+@keyframes tug{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(.6%,.4%) rotate(.4deg)}}
+.slide.on .comic .p4 img{animation:z4 3s ease-out infinite}
+@keyframes z4{from{transform:scale(1)}to{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.slide.on .comic .p img{animation:none}}
 </style>
 </head>
 <body>
@@ -568,8 +579,8 @@ body.idle,body.idle *{cursor:none!important}
 <section class="slide cover meme" data-fx="zoom">
   <div class="wrap" style="align-items:center;text-align:center;gap:2cqh">
     <div class="kick r" style="justify-content:center">One last thing</div>
-    <video class="r" style="--i:1;width:min(78cqw,120cqh);border-radius:1.2cqw;border:2px solid var(--gold);box-shadow:0 2cqh 6cqh rgba(0,0,0,.6)" src="video/meme.mp4" playsinline loop preload="auto"></video>
-    <div class="meta r" style="--i:2;justify-content:center;opacity:.7;font-size:1.4cqh">Meme via X @AleviTarihii · animated with Google Gemini</div>
+    <div class="comic r" style="--i:1"><span class="p p1"><img src="img/meme1.jpg" alt=""></span><span class="p p2"><img src="img/meme2.jpg" alt=""></span><span class="p p3"><img src="img/meme3.jpg" alt=""></span><span class="p p4"><img src="img/meme4.jpg" alt=""></span></div>
+    <div class="meta r" style="--i:2;justify-content:center;opacity:.7;font-size:1.4cqh">Meme via X @AleviTarihii</div>
   </div>
 </section>
 
